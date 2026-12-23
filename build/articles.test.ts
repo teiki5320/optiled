@@ -182,6 +182,16 @@ describe('pages des articles d’actus (build)', () => {
     expect(urlPage('actus/article-a/index.html')).toBe('https://www.kultiled.com/actus/article-a/');
   }, 60_000);
 
+  it('page Actus : un lien écrit au build vers chaque article construit, rien sans article', () => {
+    const lire = () => transformerPage(sourcePage(racine, 'actus.html'), 'actus.html');
+    expect(lire()).not.toContain('actus-archives');
+    definirVeille([actu('a', { slug: 'article-a' })], [article('a'), article('b', { slug: 'article-b' })]);
+    const html = lire();
+    // « article-b » n'est plus dans les actus récentes : il garde son lien.
+    for (const slug of slugsConstruits()) expect(html).toContain(`href="actus/${slug}/"`);
+    expect(slugsConstruits()).toContain('article-b');
+  });
+
   it('veille injoignable : le build continue avec 0 page d’article (page de secours toujours là)', async () => {
     const retenus = await chargerVeilleAuBuild(resolve(racine, 'dossier-qui-n-existe-pas'));
     expect(retenus).toEqual([]);

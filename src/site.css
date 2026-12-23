@@ -671,6 +671,14 @@ p.note-amazon, .prose p.note-amazon { margin: 0; font-size: 0.78rem; line-height
 .actus--fiche .section__tete h2 { font-size: 1.3rem; }
 .actus-accueil { padding-top: 0; }
 .actus-page { padding-block: 2rem 3rem; }
+/* Liste de tous les articles d'actus, sous les 20 récentes (build/articles.ts). */
+.actus-archives { margin-top: 3rem; min-width: 0; }
+.actus-archives .section__tete h2 { font-size: 1.4rem; }
+.actus-archives ul { list-style: none; display: grid; gap: 0 2rem; }
+.actus-archives li { border-bottom: 1px solid var(--bordure); min-width: 0; }
+.actus-archives li a { display: block; padding: 0.75rem 0; color: inherit; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.actus-archives li a:hover { color: var(--accent); }
+@media (min-width: 900px) { .actus-archives ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .actus__toutes { font-weight: 700; white-space: nowrap; }
 .actus__maj, .actus__vide { color: var(--attenue); font-size: 0.92rem; margin: 0 0 1.2rem; }
 .actus__liste { display: grid; gap: 1rem; min-width: 0; }

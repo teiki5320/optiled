@@ -205,6 +205,21 @@ export function blocAutresActus(actus: Actu[], idCourant: string, construits: Re
     </section>`;
 }
 
+/**
+ * Liste de tous les articles d'actus construits (page actus.html, marqueur <!--#actus-archives-->) :
+ * les 20 actus récentes sont écrites par le script, cette liste l'est au build. Chaque page
+ * actus/<slug>/ du sitemap garde ainsi un lien, même sortie des actus récentes. Rien sans article.
+ */
+export function rendreArchivesActus(articles = etat.articles): string {
+  if (articles.length === 0) return '';
+  return `<section class="actus-archives" aria-labelledby="titre-archives-actus">
+          <div class="section__tete"><div><h2 id="titre-archives-actus">Tous les articles d'actus</h2></div></div>
+          <ul class="liste-conseils">${articles
+            .map(({ article: a }) => `<li><a href="${DOSSIER_ACTUS}${attr(a.slug)}/"><time datetime="${attr(a.publie_le)}">${dateArticle(a.publie_le)}</time>${echapper(a.titre)}</a></li>`)
+            .join('')}</ul>
+        </section>`;
+}
+
 /** Encadré « Sources » : article rédigé par le site à partir de la source (et des autres sources). */
 export function encadreSources(a: ArticleVeille, nomSite = NOM_SITE_ARTICLES): string {
   const autres = autresSources(a);

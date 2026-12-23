@@ -30,6 +30,7 @@
  *   <!--#mesure-audience--> phrase des mentions légales sur la mesure d'audience (active ou non)
  *   <!--#actus:4-->         bloc d'actus de la veille, rempli dans le navigateur (build/veille.ts, src/veille.ts) ;
  *                           <!--#actus:3:legume:tomate--> pour les actus d'une culture
+ *   <!--#actus-archives-->  liens vers tous les articles d'actus construits (build/articles.ts)
  *
  * Les pages led-*.html, culture-*.html, glossaire.html et mentions-legales.html écrites avec le modèle d'article
  * (fil d'Ariane, <article class="prose"> avec h1, chapo et sommaire) reçoivent
@@ -60,7 +61,7 @@ import { icone, logo, type NomIcone } from './icones.ts';
 import { CARTES_PREMIERE_RANGEE, creditCarte, legendePhoto, photoGuide, photoLibre } from './photos.ts';
 import { placerAnnonces, scriptAdsense } from './annonces.ts';
 import { entitesVeille, FICHIER_ACTUS, FICHIER_ENTITES, remplacerMarqueursActus } from './veille.ts';
-import { articleDuFichier, articlesConstruits, chargerVeilleAuBuild, dateArticleSitemap, DOSSIER_ACTUS, estPageRenvoi, pagesActus, prefixeRelatif, reecrireLiensRelatifs, referencementArticle, slugsConstruits, vignetteActuHtml } from './articles.ts';
+import { articleDuFichier, articlesConstruits, chargerVeilleAuBuild, dateArticleSitemap, DOSSIER_ACTUS, estPageRenvoi, pagesActus, prefixeRelatif, reecrireLiensRelatifs, referencementArticle, rendreArchivesActus, slugsConstruits, vignetteActuHtml } from './articles.ts';
 export { photoGuide };
 
 export const NOM_SITE = 'Kultiled';
@@ -930,6 +931,7 @@ export function transformerPage(html: string, fichier: string): string {
     .replace('<!--#conseils-->', () => rendreListeConseils())
     .replace('<!--#orientation-->', () => cartesOrientation())
     .replace(/<!--#actus:[^>]*-->/g, (m) => remplacerMarqueursActus(m, articlesDeLaFiche))
+    .replace('<!--#actus-archives-->', () => rendreArchivesActus())
     .replace('<!--#parcours-->', () => `<div class="cartes-guides cartes-orientation">${cartesParcours()}</div>`)
     .replace(/<!--#conseils-lies:([a-z0-9,\s-]+)-->/g, (_m, liste: string) => rendreConseilsLies(liste.split(',')))
     .replace(/<!--#tops:([a-z0-9,*\s-]+)-->/g, (_m, liste: string) => rendreTopsLies(liste.split(',')))
